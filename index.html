@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillNav ML Fellowship</title>
+<meta name="description" content="SkillNav Venture Development Fellowship, Machine Learning. Remote, 12 weeks.">
+<style>
+/* Layout idea: SkillNav brand. Plain white page, Avenir Next for headlines, Helvetica Neue for body, Vibrant Orange only for action and step numbers. */
+:root {
+  --bg: #ffffff;
+  --ink: #222222;
+  --muted: #6f6f6f;
+  --charcoal: #808080;
+  --rule: #e5e5e5;
+  --accent: #fd5603;
+  --accent-ink: #ffffff;
+  --display: "Avenir Next", "Avenir", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --label: "Avenir Next", "Avenir", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+html { background: #ffffff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.brand { font-family: var(--display); font-weight: 700; letter-spacing: 0.14em; font-size: 15px; text-decoration: none; }
+.brand span { color: var(--accent); }
+.crumb { font-size: 14px; color: var(--muted); }
+
+.hero { padding: 72px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: end; }
+.eyebrow { font-family: var(--label); font-size: 13px; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 16px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.lede { font-size: 20px; color: var(--muted); max-width: 36ch; margin: 20px 0 0; }
+.meta { border-top: 1px solid var(--ink); padding-top: 14px; display: grid; gap: 10px; font-size: 15px; }
+.meta div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.meta dt { color: var(--muted); margin: 0; }
+.meta dd { margin: 0; text-align: right; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; font-size: 16px; margin-top: 6px; text-align: center; }
+.btn:hover { filter: brightness(0.95); }
+
+main .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; }
+article { max-width: 680px; padding-bottom: 96px; }
+section { padding: 40px 0 8px; border-top: 1px solid var(--rule); }
+section:first-child { border-top: 0; padding-top: 8px; }
+h2 { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; margin: 24px 0 6px; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+.unit { font-family: var(--label); font-size: 0.9em; font-weight: 600; background: #ffffff; border: 1px solid var(--rule); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.callout { background: #ffffff; border-left: 3px solid var(--accent); padding: 16px 20px; margin: 18px 0; }
+.callout p:last-child { margin: 0; }
+
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 8px; }
+.person { border-top: 1px solid var(--rule); padding: 14px 0; }
+.person b { display: block; font-weight: 600; }
+.person span { color: var(--muted); font-size: 15px; line-height: 1.45; display: block; }
+.person em { font-style: normal; font-family: var(--label); font-size: 12px; color: var(--accent); letter-spacing: 0.02em; }
+
+ol.steps { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--rule); margin: 0; }
+ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--label); color: var(--accent); font-size: 14px; padding-top: 2px; }
+ol.steps .what b { display: block; font-weight: 600; }
+ol.steps .what span { color: var(--muted); font-size: 15px; display: block; line-height: 1.5; }
+ol.steps .when { font-family: var(--label); font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 3px; font-variant-numeric: tabular-nums; }
+
+aside.rail { position: sticky; top: 24px; align-self: start; padding-top: 8px; font-size: 15px; }
+aside.rail h4 { font-family: var(--label); font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 10px; }
+aside.rail ul { list-style: none; padding: 0; margin: 0 0 28px; }
+aside.rail li { padding: 6px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+aside.rail a { text-decoration: none; }
+aside.rail a:hover { color: var(--accent); }
+
+footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+footer .wrap { padding-top: 24px; padding-bottom: 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, main .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  aside.rail { display: none; }
+  .hero { padding-top: 48px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .people { grid-template-columns: minmax(0, 1fr); }
+  ol.steps li { grid-template-columns: 36px minmax(0, 1fr); }
+  ol.steps .when { grid-column: 2; padding-top: 0; }
+  .wrap { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">SKILL<span>NAV</span></a>
+    <span class="crumb">Venture Development Fellowship</span>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Machine Learning</p>
+      <h1>Venture Development Fellow, Machine Learning</h1>
+      <p class="lede">Help turn a new way of pricing skills into working models, on real employer data, in 12 weeks.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>Location</dt><dd>Remote, some in-person</dd></div>
+      <div><dt>Length</dt><dd>12 weeks</dd></div>
+      <div><dt>Dates</dt><dd>1 Feb &ndash; 23 Apr 2027</dd></div>
+      <div><dt>Apply by</dt><dd>11 Dec 2026</dd></div>
+      <div><dt>Stipend</dt><dd>Unpaid</dd></div>
+      <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeWtZhdu_jTNazMm7Emmt6FzG4IMV3jD4hk1Z9HfBGRNGAMdA/viewform" id="apply-top">Apply now</a>
+    </dl>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <article>
+      <section id="about">
+        <h2>About SkillNav</h2>
+        <p>Youth employment programmes across Africa are still judged by how many jobs they count. A placement in tailoring and a placement in data analysis count the same, so funders cannot compare programmes or move money to what works.</p>
+        <p>SkillNav prices skills in dollars per skill-hour <span class="unit">$/skill-hr</span>, using what employers actually pay. That one unit makes very different programmes comparable. It feeds a decision-support system that helps foundations, governments and development banks decide where to invest more, hold, divest or consolidate.</p>
+      </section>
+
+      <section id="role">
+        <h2>About the fellowship</h2>
+        <p>We seek exceptional people, and we expect a lot. SkillNav is an extremely entrepreneurial environment and emerging markets are fluid: plans will change and you will need to change with them. We bring the work in, develop you to do it, leave you to do it, and hold you accountable.</p>
+        <p>As our first ML Fellow you will work on the core of SkillNav: the algorithms that price skills. You will:</p>
+        <ul>
+          <li>Turn our pricing method into precise technical specifications and experimental evidence</li>
+          <li>Design and run the experiments that fine-tune our models, and make every result reproducible</li>
+          <li>Build models that estimate the price of a skill per hour, with uncertainty, across sectors</li>
+          <li>Benchmark against simple baselines and hand over clean code, a model card and a write-up</li>
+        </ul>
+        <p>You will work on real, de-identified data that partners share with us under signed agreements. Shortlisted candidates receive the full brief after signing an NDA.</p>
+      </section>
+
+      <section id="fit">
+        <h2>You may be a good fit if you</h2>
+        <ul>
+          <li>Are a graduate student, or recent graduate, in ML, CS, electrical or computer engineering, statistics or economics</li>
+          <li>Write strong Python and have fine-tuned models in PyTorch or JAX</li>
+          <li>Design experiments carefully, track every run, and can explain why a result is real</li>
+          <li>Are comfortable with messy tabular and text data and with basic causal reasoning</li>
+          <li>Can commit 20+ hours a week for 12 weeks</li>
+        </ul>
+        <h3>Strong candidates may also have</h3>
+        <ul>
+          <li>Publications, competition results or open-source work you can show us</li>
+          <li>Experience with LoRA/PEFT, hyperparameter search tools or labour-market data</li>
+          <li>Built something people used, and can tell us what broke</li>
+          <li>Strong views on how African labour markets work</li>
+        </ul>
+        <p>We particularly encourage graduate students based in Africa to apply. If you don't meet every point but your work is exceptional, apply.</p>
+      </section>
+
+      <section id="team">
+        <h2>Who you'll work with</h2>
+        <div class="people">
+          <div class="person"><b>Bunmi Otegbade</b><span>Managing Director, Workforce. Princeton (policy, machine learning)</span><em>Supervisor</em></div>
+          <div class="person"><b>Josh Ihejiamaizu</b><span>Director, Engineering. AI, data engineering, products</span><em>Technical lead</em></div>
+          <div class="person"><b>George Obaido, PhD</b><span>Advisor, Data Architecture. Berkeley Institute for Data Science; Center for Human-Compatible AI</span><em>Interview 1</em></div>
+          <div class="person"><b>Mutemwa Masheke</b><span>Advisor. Former Product Manager, Microsoft; Harvard Business School</span><em>Interview 2</em></div>
+          <div class="person"><b>Unnamed Advisor, PhD</b><span>Evidence. MIT</span></div>
+          <div class="person"><b>Unnamed Advisor, PhD</b><span>Platforms and evidence. Johns Hopkins Carey Business School</span></div>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>How we select</h2>
+        <ol class="steps">
+          <li><div class="what"><b>Apply</b><span>A 10-minute form: your CV, links to your work, and a short memo on a machine learning challenge you worked on, what it was for, and what results you got.</span></div><div class="when">by 11 Dec</div></li>
+          <li><div class="what"><b>Screen</b><span>Two reviewers score every complete application.</span></div><div class="when">by 18 Dec</div></li>
+          <li><div class="what"><b>Interview 1, 45 min</b><span>With George Obaido. Three parts: a 10-minute presentation of the ML challenge from your memo, technical questions, and behavioral questions.</span></div><div class="when">wk of 11 Jan</div></li>
+          <li><div class="what"><b>Interview 2, 45 min</b><span>With Mutemwa Masheke. Three parts: a 10-minute presentation on how you would approach SkillNav's skill-pricing problem (prompt shared after Interview 1), technical questions, and behavioral questions.</span></div><div class="when">wk of 18 Jan</div></li>
+        </ol>
+        <div class="callout">
+          <p><b>On AI tools.</b> You may use AI tools in your application and presentations. Tell us how you used them. In interviews we will ask you to explain every choice you made.</p>
+        </div>
+      </section>
+
+      <section id="accountability">
+        <h2>How we'll hold you accountable</h2>
+        <ul>
+          <li><b>Goals you help write.</b> Ten days before you start, you and your supervisor agree 3&ndash;4 measurable goals and one development goal.</li>
+          <li><b>Weekly check-ins.</b> 30 minutes with your supervisor, with a short written update the day before.</li>
+          <li><b>Three scored reviews.</b> Weeks 4, 8 and 12, against your goals and our six competencies. You score yourself first.</li>
+          <li><b>Three all-hands.</b> Kick-off, mid-point demo, and a final presentation to the team and advisors.</li>
+        </ul>
+      </section>
+
+      <section id="terms">
+        <h2>The terms, plainly</h2>
+        <ul>
+          <li>This fellowship is unpaid. It is a fellowship, not employment.</li>
+          <li>You work remotely on your own computer. We provide compute, tools and data access.</li>
+          <li>You sign an NDA and an IP assignment before you see data or our methods. SkillNav owns the work.</li>
+          <li>If your work meets the legal test for inventorship on a patent, you will be named as an inventor.</li>
+          <li>You will receive authorship credit on papers, reports and other outputs where your contribution warrants it.</li>
+          <li>Either side can end the fellowship with 5 days' written notice.</li>
+        </ul>
+        <p><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeWtZhdu_jTNazMm7Emmt6FzG4IMV3jD4hk1Z9HfBGRNGAMdA/viewform" id="apply-bottom">Apply by 11 December 2026</a></p>
+      </section>
+    </article>
+
+    <aside class="rail" aria-label="On this page">
+      <h4>On this page</h4>
+      <ul>
+        <li><a href="#about">About SkillNav</a></li>
+        <li><a href="#role">About the fellowship</a></li>
+        <li><a href="#fit">Good fit</a></li>
+        <li><a href="#team">Who you'll work with</a></li>
+        <li><a href="#process">How we select</a></li>
+        <li><a href="#accountability">Accountability</a></li>
+        <li><a href="#terms">Terms</a></li>
+      </ul>
+      <h4>At a glance</h4>
+      <ul>
+        <li>1&ndash;2 fellows</li>
+        <li>2 interviews, 45 min each</li>
+        <li>10-minute application</li>
+        <li>Reviews in weeks 4, 8, 12</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SkillNav Technologies Limited &middot; People. Performance.</span>
+    <span>Venture Development Fellowship 2027</span>
+  </div>
+</footer>
+</body>
+</html>
